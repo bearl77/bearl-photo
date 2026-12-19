@@ -5,6 +5,7 @@ import java.time.Clock;
 import java.time.ZoneId;
 import java.util.Locale;
 import javafx.application.Application;
+import javafx.application.ColorScheme;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
@@ -27,6 +28,7 @@ import pl.bearl.photo.infra.cache.CacheLocation;
 import pl.bearl.photo.infra.cache.CacheSession;
 import pl.bearl.photo.infra.cache.CachedPreviewReader;
 import pl.bearl.photo.ui.FxBackgroundTasks;
+import pl.bearl.photo.ui.ColorMode;
 import pl.bearl.photo.ui.Language;
 import pl.bearl.photo.ui.Messages;
 import pl.bearl.photo.ui.Navigator;
@@ -55,6 +57,9 @@ public final class BearlPhotoApp extends Application {
         PreviewReader previews = new CachedPreviewReader(FormatPreviewReader.forAllFormats(), cache);
         var settings = PreferencesSettings.forCurrentUser();
         Messages.setLanguage(Language.choose(settings.language(), Locale.getDefault()));
+        boolean systemDark = Platform.getPreferences().getColorScheme() == ColorScheme.DARK;
+        Theme.setMode(ColorMode.choose(settings.colorMode(), systemDark));
+        Theme.modeProperty().addListener((obs, oldMode, newMode) -> settings.setColorMode(newMode.code()));
         var scene = new Scene(new StackPane(), WINDOW_WIDTH, WINDOW_HEIGHT);
         Theme.apply(scene);
         var navigator = new Navigator(scene, scanner, previews, tasks, settings,

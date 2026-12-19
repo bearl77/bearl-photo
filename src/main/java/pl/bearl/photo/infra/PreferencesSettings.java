@@ -16,6 +16,7 @@ public final class PreferencesSettings implements Settings {
     private static final String TARGET_PATH = "targetPath.";
     private static final String PLAN_FOLDER = "planFolder";
     private static final String LANGUAGE = "language";
+    private static final String COLOR_MODE = "colorMode";
 
     private final Preferences node;
 
@@ -93,6 +94,17 @@ public final class PreferencesSettings implements Settings {
     @Override
     public void setLanguage(String code) {
         node.put(LANGUAGE, code);
+        flush();
+    }
+
+    @Override
+    public String colorMode() {
+        return node.get(COLOR_MODE, "");
+    }
+
+    @Override
+    public void setColorMode(String code) {
+        node.put(COLOR_MODE, code);
         flush();
     }
 }

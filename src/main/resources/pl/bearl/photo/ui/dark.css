@@ -1,0 +1,59 @@
+/*
+ * Tryb ciemny Bearl Photo: wariant „ciemny szary” z przygaszonym niebieskim.
+ * Arkusz jest doklejany po bearlphoto.css i zmienia tylko kolory nazwane w .root,
+ * więc wygląd i układ elementów pozostają jak w trybie jasnym.
+ * Każda nazwa -bp-… z bearlphoto.css musi mieć tu swoją wartość (pilnuje tego ThemeTest).
+ * Kolory tła i ramek są nieprzezroczyste, bo wiele elementów rysuje tło jako ramkę
+ * i wnętrze nałożone na siebie: półprzezroczyste wnętrze przepuszczałoby kolor ramki.
+ */
+
+.root {
+    -bp-background: #1e1f22;
+    -bp-surface: #2b2d31;
+    -bp-text: #e8e9eb;
+    -bp-muted: #a9adb4;
+    -bp-faint: #767b83;
+    -bp-border: #3d4045;
+    -bp-row-border: #3d4045;
+    -bp-control-border: #4b4f55;
+    -bp-accent: #6f97d9;
+    -bp-accent-dark: #b0c6ec;
+    -bp-accent-soft: #363e4c;
+    -bp-disabled: #3a3d42;
+    -bp-accent-border: #4a5d7d;
+    -bp-danger: #ffb0b0;
+    -bp-danger-border: #844648;
+    -bp-danger-soft: #453438;
+    -bp-delete-mark: #f06464;
+
+    -bp-accent-fill: #4a72c0;
+    -bp-accent-fill-hover: #5a80cc;
+    -bp-danger-fill: #b23a3a;
+    -bp-chrome: #26282b;
+    -bp-thumb: #3a3d42;
+    -bp-track: #3a3d42;
+    -bp-row-divider: #34363b;
+    -bp-header-divider: #3d4045;
+    -bp-format-badge: rgba(0, 0, 0, 0.62);
+    -bp-format-badge-text: white;
+    -bp-ignored: #767b83;
+    -bp-ignored-badge: #5b6069;
+    -bp-ignored-soft: #34363b;
+    -bp-ok: #5cc27e;
+    -bp-ok-text: #a7e3b9;
+    -bp-ok-border: #3f6950;
+    -bp-ok-soft: #313f3a;
+    -bp-warning: #e0a458;
+    -bp-warning-text: #f5cf9c;
+    -bp-warning-border: #735d41;
+    -bp-warning-soft: #413b36;
+    -bp-warning-icon-soft: #484037;
+    -bp-caution: #e0a458;
+    -bp-missing: #ff8a80;
+    -bp-start-icon-soft: #363e4c;
+
+    /* Kolory bazowe Modeny dla kontrolek bez własnego stylu (podpowiedzi, menu, kursor w polu). */
+    -fx-base: #2b2d31;
+    -fx-background: #1e1f22;
+    -fx-control-inner-background: #2b2d31;
+}

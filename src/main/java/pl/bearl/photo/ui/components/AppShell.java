@@ -5,21 +5,26 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import pl.bearl.photo.AppInfo;
+import pl.bearl.photo.ui.ColorMode;
 import pl.bearl.photo.ui.Language;
 import pl.bearl.photo.ui.Messages;
+import pl.bearl.photo.ui.Theme;
 
 /**
  * Wspólna rama każdego ekranu z makiety: pasek górny z nazwą aplikacji, krokiem
- * procesu i przełącznikiem języka, treść ekranu i stopka z przyciskami.
+ * procesu oraz przełącznikami języka i trybu kolorów, treść ekranu i stopka z przyciskami.
  */
 public final class AppShell {
 
     private static final double HEADER_GAP = 12;
+    private static final double SWITCH_GAP = 8;
+    private static final double MODE_ICON_SIZE = 14;
 
     private AppShell() {
     }
@@ -68,7 +73,7 @@ public final class AppShell {
         }
         logo.setAlignment(Pos.CENTER_LEFT);
         var header = new HBox(HEADER_GAP, logo, Controls.spacer(), Controls.label(step, "muted", "small"),
-                languageSwitch());
+                new HBox(SWITCH_GAP, languageSwitch(), modeSwitch()));
         header.setAlignment(Pos.CENTER_LEFT);
         header.getStyleClass().add("app-header");
         return header;
@@ -104,6 +109,38 @@ public final class AppShell {
         box.setAlignment(Pos.CENTER);
         box.getStyleClass().add("language-switch");
         return box;
+    }
+
+    /**
+     * Przełącznik trybu „jasny | ciemny” (ikony słońca i księżyca); zmiana od razu
+     * podmienia kolory, bez przebudowy ekranu.
+     */
+    private static Node modeSwitch() {
+        var group = new ToggleGroup();
+        var light = modeSegment(ColorMode.LIGHT, Icons.sun(MODE_ICON_SIZE), "theme.light", group);
+        light.getStyleClass().add("first");
+        var dark = modeSegment(ColorMode.DARK, Icons.moon(MODE_ICON_SIZE), "theme.dark", group);
+        dark.getStyleClass().add("last");
+        var box = new HBox(light, dark);
+        box.setAlignment(Pos.CENTER);
+        box.getStyleClass().add("mode-switch");
+        return box;
+    }
+
+    private static ToggleButton modeSegment(ColorMode mode, Node icon, String tooltipKey, ToggleGroup group) {
+        var button = new ToggleButton();
+        button.setGraphic(icon);
+        button.setTooltip(new Tooltip(Messages.get(tooltipKey)));
+        button.getStyleClass().add("mode-segment");
+        button.setToggleGroup(group);
+        button.setSelected(mode == Theme.mode());
+        button.setFocusTraversable(false);
+        // ponowne kliknięcie wybranego trybu nie zostawia przełącznika bez zaznaczenia
+        button.setOnAction(event -> {
+            button.setSelected(true);
+            Theme.setMode(mode);
+        });
+        return button;
     }
 
     private static Node content(Node content, String styleClass) {

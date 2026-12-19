@@ -31,4 +31,9 @@ public interface Settings {
     String language();
 
     void setLanguage(String code);
+
+    /** Kod trybu kolorów (np. „light”, „dark”); pusty tekst, gdy użytkownik jeszcze go nie wybrał. */
+    String colorMode();
+
+    void setColorMode(String code);
 }

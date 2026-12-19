@@ -13,6 +13,7 @@ public final class MemorySettings implements Settings {
     public final Map<TargetKind, String> targetPaths = new EnumMap<>(TargetKind.class);
     public String planFolder = "";
     public String language = "";
+    public String colorMode = "";
 
     @Override
     public boolean respectOrientation() {
@@ -62,5 +63,15 @@ public final class MemorySettings implements Settings {
     @Override
     public void setLanguage(String code) {
         language = code;
+    }
+
+    @Override
+    public String colorMode() {
+        return colorMode;
+    }
+
+    @Override
+    public void setColorMode(String code) {
+        colorMode = code;
     }
 }

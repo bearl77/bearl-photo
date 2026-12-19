@@ -53,4 +53,13 @@ class PreferencesSettingsTest {
         assertThat(next.targetPath(TargetKind.NETWORK)).isEqualTo("smb://nas/zdjecia");
         assertThat(next.targetPath(TargetKind.LOCAL)).isEqualTo("/srv/zdjecia");
     }
+
+    @Test
+    void colorModeIsEmptyUntilChosenAndThenRemembered() {
+        assertThat(new PreferencesSettings(node).colorMode()).isEmpty();
+
+        new PreferencesSettings(node).setColorMode("dark");
+
+        assertThat(new PreferencesSettings(node).colorMode()).isEqualTo("dark");
+    }
 }

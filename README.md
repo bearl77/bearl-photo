@@ -36,8 +36,7 @@ Requires Java 25 (JDK). Maven does not need to be installed: the `mvnw` script d
 ```
 
 Building packages: `packaging/build-ubuntu.sh` (Ubuntu) and `packaging/build-mac.sh` (macOS), see
-[docs/distribution.md](docs/distribution.md). Architecture and project rules:
-[docs/principles-and-architecture.md](docs/principles-and-architecture.md).
+[docs/distribution.md](docs/distribution.md).
 
 ## License
 
