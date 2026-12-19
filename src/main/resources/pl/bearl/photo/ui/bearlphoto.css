@@ -1,0 +1,1078 @@
+/*
+ * Motyw Bearl Photo według makiety ekranów (E1–E9).
+ * Kolory są zdefiniowane raz, w .root, i używane dalej przez nazwy (-bp-…).
+ * Wagi czcionki Inter: zwykła "Inter", .medium, .semibold, .bold.
+ */
+
+.root {
+    -bp-background: #f4f5f7;
+    -bp-surface: #ffffff;
+    -bp-text: #1f2329;
+    -bp-muted: #59616d;
+    -bp-faint: #9aa1ac;
+    -bp-border: #dfe2e7;
+    -bp-row-border: #e3e6eb;
+    -bp-control-border: #c9ced6;
+    -bp-accent: #1d4ed8;
+    -bp-accent-dark: #1e3a8a;
+    -bp-accent-soft: #eef2fb;
+    -bp-disabled: #d5d9e0;
+    -bp-accent-border: #c7d4f3;
+    -bp-danger: #9b1c1c;
+    -bp-danger-border: #e5b4b4;
+    -bp-danger-soft: #fdf2f2;
+    -bp-delete-mark: #d92d20;
+
+    -fx-font-family: "Inter";
+    -fx-font-size: 15px;
+    -fx-background-color: -bp-background;
+    -fx-accent: -bp-accent;
+    -fx-focus-color: -bp-accent;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: -bp-text;
+}
+
+/* ---------- Wagi i rodzaje tekstu ---------- */
+
+.medium { -fx-font-family: "Inter Medium"; }
+.semibold { -fx-font-family: "Inter SemiBold"; }
+.bold { -fx-font-family: "Inter"; -fx-font-weight: bold; }
+
+.muted { -fx-text-fill: -bp-muted; }
+.small { -fx-font-size: 13px; }
+.caption { -fx-font-size: 12px; }
+
+.screen-title {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 28px;
+}
+
+.screen-subtitle {
+    -fx-text-fill: -bp-muted;
+}
+
+/* ---------- Pasek górny, treść i stopka ---------- */
+
+.app-header {
+    -fx-background-color: -bp-surface;
+    -fx-border-color: -bp-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 32 0 32;
+    -fx-pref-height: 64px;
+    -fx-min-height: 64px;
+}
+
+.app-name {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+.app-content {
+    -fx-padding: 32;
+    -fx-spacing: 20;
+}
+
+.app-footer {
+    -fx-background-color: -bp-surface;
+    -fx-border-color: -bp-border;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 0 32 0 32;
+    -fx-spacing: 16;
+    -fx-pref-height: 76px;
+    -fx-min-height: 76px;
+}
+
+.app-toolbar {
+    -fx-background-color: -bp-surface;
+    -fx-border-color: -bp-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 32 14 32;
+    -fx-min-height: 69px;
+    -fx-alignment: center-left;
+}
+
+.work-content {
+    -fx-padding: 20 32 20 32;
+}
+
+.location {
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 0 8;
+}
+
+.footer-summary {
+    -fx-text-fill: -bp-muted;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Panele ---------- */
+
+.panel {
+    -fx-background-color: -bp-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -bp-border;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-spacing: 12;
+}
+
+.panel-title {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 13px;
+    -fx-text-fill: -bp-muted;
+}
+
+.column-header {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 12px;
+    -fx-text-fill: -bp-muted;
+    -fx-padding: 0 18 0 18;
+}
+
+/* ---------- Przyciski ---------- */
+
+.button {
+    -fx-font-family: "Inter Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: -bp-text;
+    -fx-background-color: -bp-control-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 0 16 0 16;
+    -fx-pref-height: 44px;
+    -fx-min-height: 44px;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -bp-accent, -bp-surface;
+}
+
+.button:focused {
+    -fx-background-color: -bp-accent, -bp-accent, -bp-surface;
+    -fx-background-insets: -2, 0, 1;
+    -fx-background-radius: 10, 8, 7;
+}
+
+.button.primary {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 15px;
+    -fx-text-fill: white;
+    -fx-background-color: -bp-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-padding: 0 20 0 20;
+}
+
+.button.primary:hover {
+    -fx-background-color: -bp-accent-dark;
+}
+
+.button.primary:focused {
+    -fx-background-color: -bp-accent-dark, -bp-accent;
+    -fx-background-insets: -2, 0;
+    -fx-background-radius: 10, 8;
+}
+
+.button.icon-button {
+    -fx-padding: 0;
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+}
+
+.button.icon-button:disabled .icon { -fx-stroke: -bp-faint; }
+
+.button.danger {
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -bp-danger;
+    -fx-background-color: -bp-danger-border, -bp-danger-soft;
+}
+
+.button.danger:hover { -fx-background-color: -bp-danger, -bp-danger-soft; }
+
+.button.danger.on {
+    -fx-text-fill: white;
+    -fx-background-color: -bp-danger;
+}
+
+.button.soft-accent {
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -bp-accent-dark;
+    -fx-background-color: -bp-accent-border, -bp-accent-soft;
+}
+
+.button.soft-accent:hover { -fx-background-color: -bp-accent, -bp-accent-soft; }
+
+.button.soft-accent.on {
+    -fx-text-fill: white;
+    -fx-background-color: -bp-accent;
+}
+
+.button:disabled,
+.button.primary:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: -bp-muted;
+    -fx-background-color: -bp-disabled;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-cursor: default;
+}
+
+/* ---------- Listy z wierszami-kafelkami (karty, foldery) ---------- */
+
+.tile-list,
+.tile-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.tile-list > .virtual-flow > .clipped-container > .sheet > .list-cell,
+.tile-list .list-cell:filled:selected,
+.tile-list .list-cell:filled:hover {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 8 0;
+}
+
+.tile {
+    -fx-background-color: -bp-row-border, -bp-surface;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 10, 8;
+    -fx-padding: 14 16 14 16;
+    -fx-min-height: 56px;
+    -fx-spacing: 14;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.tile-list .list-cell:hover .tile {
+    -fx-background-color: -bp-accent, -bp-surface;
+}
+
+.tile-list .list-cell:selected .tile {
+    -fx-background-color: -bp-accent, -bp-accent-soft;
+}
+
+.tile-title {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 16px;
+}
+
+.list-placeholder {
+    -fx-spacing: 8;
+    -fx-alignment: center;
+}
+
+.list-placeholder .label {
+    -fx-text-fill: -bp-muted;
+}
+
+/* ---------- Przełącznik (np. „Uwzględniaj orientację”) ---------- */
+
+.switch {
+    -fx-font-family: "Inter Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: -bp-text;
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+}
+
+.switch-track {
+    -fx-background-color: -bp-control-border;
+    -fx-background-radius: 11;
+    -fx-min-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 22px;
+    -fx-max-height: 22px;
+    -fx-padding: 2;
+    -fx-alignment: center-left;
+}
+
+.switch:selected .switch-track {
+    -fx-background-color: -bp-accent;
+}
+
+.switch:focused .switch-track {
+    -fx-border-color: -bp-accent-dark;
+    -fx-border-width: 2;
+    -fx-border-insets: -3;
+    -fx-border-radius: 13;
+}
+
+.switch-knob {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-min-width: 18px;
+    -fx-max-width: 18px;
+    -fx-min-height: 18px;
+    -fx-max-height: 18px;
+}
+
+.switch:selected .switch-knob {
+    -fx-translate-x: 18;
+}
+
+/* ---------- Siatka miniaturek (E3) ---------- */
+
+.photo-grid,
+.photo-grid:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.photo-grid > .virtual-flow > .clipped-container > .sheet > .list-cell,
+.photo-grid .list-cell:filled:selected,
+.photo-grid .list-cell:filled:hover {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 10 0;
+}
+
+.photo-tile {
+    -fx-background-color: -bp-row-border, -bp-surface;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 8, 6;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.photo-tile:hover {
+    -fx-background-color: -bp-accent, -bp-surface;
+}
+
+.photo-tile.selected {
+    -fx-background-color: -bp-accent, -bp-accent-soft;
+}
+
+/* Zdjęcie do usunięcia: czerwona ramka kafla (3 px). Zaznaczony kafel ma
+   pod nią jeszcze niebieską ramkę wyboru, więc oba stany są widoczne naraz. */
+.photo-tile.delete,
+.photo-tile.delete:hover {
+    -fx-background-color: -bp-delete-mark, -bp-surface;
+    -fx-background-insets: 0, 3;
+}
+
+.photo-tile.ignored,
+.photo-tile.ignored:hover {
+    -fx-background-color: -bp-surface;
+    -fx-background-insets: 0;
+    -fx-border-color: #8a919c;
+    -fx-border-width: 2;
+    -fx-border-style: segments(6, 4);
+    -fx-border-radius: 8;
+    -fx-padding: 4; /* 6 minus 2 px ramki: zdjęcie nie przesuwa się względem innych kafli */
+}
+
+.photo-tile.ignored.selected {
+    -fx-background-color: -bp-accent-soft;
+    -fx-border-color: -bp-accent;
+}
+
+.ignore-badge {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: white;
+    -fx-background-color: #6b7280;
+    -fx-background-radius: 4;
+    -fx-padding: 2 5 2 5;
+    -fx-translate-x: -5;
+    -fx-translate-y: -5;
+}
+
+.outcome.ignored {
+    -fx-background-color: #c9ced6, #f1f2f4;
+}
+
+.photo-tile.delete.selected {
+    -fx-background-color: -bp-delete-mark, -bp-accent, -bp-accent-soft;
+    -fx-background-insets: 0, 3, 5;
+}
+
+.photo-thumb {
+    -fx-background-color: #e9ecf0;
+    -fx-background-radius: 5;
+}
+
+.format-badge {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-padding: 2 5 2 5;
+    -fx-translate-x: 5;
+    -fx-translate-y: 5;
+}
+
+.photo-name {
+    -fx-font-family: "Inter Medium";
+    -fx-font-size: 12px;
+    -fx-padding: 2 2 0 2;
+}
+
+.delete-badge {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: white;
+    -fx-background-color: -bp-delete-mark;
+    -fx-background-radius: 4;
+    -fx-padding: 2 5 2 5;
+    -fx-translate-x: -5;
+    -fx-translate-y: -5;
+}
+
+.raw-badge {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: white;
+    -fx-background-color: -bp-accent;
+    -fx-background-radius: 4;
+    -fx-padding: 2 5 2 5;
+    -fx-translate-x: -5;
+    -fx-translate-y: -5;
+}
+
+
+.outcome {
+    -fx-font-size: 14px;
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: -bp-border, -bp-background;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+}
+
+.outcome.delete {
+    -fx-text-fill: -bp-danger;
+    -fx-background-color: -bp-danger-border, -bp-danger-soft;
+}
+
+.outcome.raw {
+    -fx-text-fill: -bp-accent-dark;
+    -fx-background-color: -bp-accent-border, -bp-accent-soft;
+}
+
+.preview-box {
+    -fx-background-color: #e9ecf0;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.preview-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: white;
+    -fx-background-color: rgba(31, 35, 41, 0.6);
+    -fx-background-radius: 4;
+    -fx-padding: 3 7 3 7;
+    -fx-translate-x: -8;
+    -fx-translate-y: -8;
+}
+
+.preview-chip {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 11px;
+    -fx-text-fill: white;
+    -fx-background-color: rgba(31, 35, 41, 0.6);
+    -fx-background-radius: 4;
+    -fx-padding: 3 7 3 7;
+    -fx-translate-x: 8;
+    -fx-translate-y: 8;
+}
+
+.dialog-overlay {
+    -fx-background-color: rgba(17, 20, 24, 0.72);
+}
+
+.dialog {
+    -fx-background-color: -bp-surface;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+}
+
+.dialog .preview-box {
+    -fx-cursor: default;
+}
+
+.selected-name {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 18px;
+}
+
+.small-spinner {
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+}
+
+/* ---------- Ikony (ścieżki z makiety, siatka 24×24) ---------- */
+
+.icon {
+    -fx-fill: transparent;
+    -fx-stroke: -bp-muted;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.icon.accent { -fx-stroke: -bp-accent; -fx-stroke-width: 2; }
+.icon.faint { -fx-stroke: -bp-faint; -fx-stroke-width: 1.6; }
+.button .icon { -fx-stroke: -bp-text; -fx-stroke-width: 2; }
+
+/* ---------- Paski przewijania ---------- */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -bp-control-border;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+}
+
+.button.icon-button:disabled {
+    -fx-background-color: -bp-control-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+}
+
+/* ---------- Pasek narzędzi E3: filtr, akcje zbiorcze ---------- */
+
+.toolbar-label {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 13px;
+    -fx-text-fill: -bp-muted;
+}
+
+.toolbar-separator {
+    -fx-background-color: -bp-border;
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+    -fx-pref-height: 28px;
+    -fx-max-height: 28px;
+}
+
+.button.toolbar-button {
+    -fx-font-family: "Inter Medium";
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-padding: 0 14 0 14;
+}
+
+.segment {
+    -fx-font-family: "Inter Medium";
+    -fx-font-size: 14px;
+    -fx-text-fill: -bp-text;
+    -fx-background-color: -bp-control-border, -bp-surface;
+    -fx-background-insets: 0, 1 1 1 1;
+    -fx-padding: 0 14 0 14;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+
+.segment.first {
+    -fx-background-radius: 8 0 0 8, 7 0 0 7;
+}
+
+.segment.last {
+    -fx-background-insets: 0, 1 1 1 0;
+    -fx-background-radius: 0 8 8 0, 0 7 7 0;
+}
+
+.segment:selected {
+    -fx-text-fill: white;
+    -fx-background-color: -bp-control-border, -bp-accent;
+}
+
+.button.danger:disabled,
+.button.soft-accent:disabled {
+    -fx-text-fill: -bp-faint;
+    -fx-background-color: -bp-border, -bp-background;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+}
+
+/* ---------- Plan (E4) ---------- */
+
+.plan-title {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+}
+
+.stat-card {
+    -fx-background-color: -bp-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 14 16 14 16;
+}
+
+.stat-value {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+}
+
+.stat-value.raw { -fx-text-fill: -bp-accent-dark; }
+.stat-value.danger { -fx-text-fill: -bp-danger; }
+
+.plan-panel {
+    -fx-background-color: -bp-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+}
+
+.tabs {
+    -fx-padding: 10 12 0 12;
+    -fx-border-color: -bp-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-button {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 14px;
+    -fx-text-fill: -bp-muted;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 0 16 0 16;
+    -fx-pref-height: 42px;
+    -fx-cursor: hand;
+}
+
+.tab-button:selected {
+    -fx-text-fill: -bp-accent;
+    -fx-border-color: -bp-accent;
+}
+
+.plan-list,
+.plan-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 8 16 16 16;
+}
+
+.plan-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 6 4 6 4;
+    -fx-border-color: #f1f2f4;
+    -fx-border-width: 0 0 1 0;
+}
+
+.plan-list .list-cell.header-row {
+    -fx-padding: 14 4 8 4;
+    -fx-border-color: #eceef1;
+}
+
+.plan-list .list-cell.entry-row:selected {
+    -fx-background-color: -bp-accent-soft;
+}
+
+.group-title {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 15px;
+}
+
+.plan-thumb {
+    -fx-background-color: #e9ecf0;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.excluded .plan-text,
+.excluded .plan-thumb {
+    -fx-opacity: 0.45;
+}
+
+.excluded .plan-text .text {
+    -fx-strikethrough: true;
+}
+
+.button.small-button {
+    -fx-font-size: 13px;
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-padding: 0 12 0 12;
+}
+
+/* E5: folder docelowy, E6: konflikty nazw */
+
+.form-label {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 13px;
+    -fx-text-fill: -bp-muted;
+}
+
+.text-field {
+    -fx-font-size: 15px;
+    -fx-text-fill: -bp-text;
+    -fx-prompt-text-fill: -bp-faint;
+    -fx-background-color: -bp-control-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 0 12 0 12;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+}
+
+.text-field:focused {
+    -fx-background-color: -bp-accent, -bp-surface;
+    -fx-background-insets: 0, 2;
+}
+
+.check-box {
+    -fx-font-size: 15px;
+    -fx-text-fill: -bp-text;
+    -fx-label-padding: 0 0 0 10;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: -bp-control-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4, 3;
+    -fx-padding: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -bp-accent, -bp-accent;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.divided {
+    -fx-border-color: -bp-row-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 16 0 0 0;
+}
+
+.target-box {
+    -fx-background-color: -bp-border, -bp-background;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 14 16 14 16;
+}
+
+.target-path {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 17px;
+}
+
+.check-row {
+    -fx-border-color: -bp-row-border;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.check-row .label {
+    -fx-graphic-text-gap: 8;
+}
+
+.notice {
+    -fx-font-size: 14px;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 8, 7;
+    -fx-background-insets: 0, 1;
+}
+
+.notice.info { -fx-text-fill: -bp-text; -fx-background-color: -bp-border, -bp-background; }
+.notice.ok { -fx-text-fill: #14532d; -fx-background-color: #b9e0c4, #ecf7ef; }
+.notice.warning { -fx-text-fill: #7c2d12; -fx-background-color: #f3c99a, #fff7ed; }
+.notice.error { -fx-text-fill: -bp-danger; -fx-background-color: -bp-danger-border, -bp-danger-soft; }
+
+.conflict-list {
+    -fx-background-color: -bp-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 8 20 8 20;
+}
+
+.conflict-list > .viewport {
+    -fx-background-color: -bp-surface;
+}
+
+.conflict-header {
+    -fx-padding: 12 0 12 0;
+    -fx-border-color: transparent transparent -bp-row-border transparent;
+}
+
+.conflict-row {
+    -fx-padding: 14 0 14 0;
+    -fx-border-color: transparent transparent #f1f2f4 transparent;
+}
+
+.conflict-thumb {
+    -fx-background-color: -bp-background;
+    -fx-background-radius: 6;
+}
+
+.button.decision-button {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 14px;
+}
+
+.button.decision-button.on {
+    -fx-text-fill: -bp-accent-dark;
+    -fx-background-color: -bp-accent, -bp-accent-soft;
+}
+
+.danger-frame {
+    -fx-background-color: -bp-danger, -bp-danger-soft;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 10, 8;
+    -fx-padding: 16 20 16 20;
+}
+
+.warning-title {
+    -fx-font-size: 16px;
+    -fx-text-fill: -bp-danger;
+}
+
+.warning-line {
+    -fx-font-size: 14px;
+    -fx-text-fill: -bp-danger;
+}
+
+.check-box.warning-confirm {
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -bp-danger;
+    -fx-padding: 6 0 0 0;
+}
+
+.check-box.warning-confirm .box {
+    -fx-background-color: -bp-danger, -bp-surface;
+}
+
+.check-box.warning-confirm:selected .box {
+    -fx-background-color: -bp-danger, -bp-danger;
+}
+
+/* E7: wykonanie planu */
+
+.execution-section {
+    -fx-background-color: -bp-border, -bp-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 22 24 22 24;
+}
+
+.execution-section.active {
+    -fx-background-color: -bp-accent, -bp-surface;
+    -fx-background-insets: 0, 2;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+}
+
+.badge {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 13px;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 999;
+    -fx-text-fill: -bp-muted;
+    -fx-background-color: -bp-background;
+}
+
+.execution-section.active .badge { -fx-text-fill: -bp-accent-dark; -fx-background-color: -bp-accent-soft; }
+.execution-section.done .badge { -fx-text-fill: #14532d; -fx-background-color: #ecf7ef; }
+.execution-section.failed .badge { -fx-text-fill: -bp-danger; -fx-background-color: -bp-danger-soft; }
+
+.execution-bar {
+    -fx-pref-height: 12px;
+    -fx-min-height: 12px;
+}
+
+.execution-bar > .track {
+    -fx-background-color: #e6e9ee;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+}
+
+.execution-bar > .bar {
+    -fx-background-color: -bp-accent;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-padding: 6;
+}
+
+.execution-section.done .execution-bar > .bar { -fx-background-color: #15803d; }
+.execution-section.failed .execution-bar > .bar { -fx-background-color: -bp-danger; }
+
+.dialog-title {
+    -fx-font-size: 20px;
+}
+
+.danger-frame .scroll-pane,
+.danger-frame .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.disabled-overlay {
+    -fx-background-color: rgba(89, 97, 109, 0.9);
+    -fx-background-radius: 10;
+}
+
+.disabled-overlay-text {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+}
+
+/* ---------- E8: raport ---------- */
+
+.report-scroll,
+.report-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.report-banner {
+    -fx-padding: 20 24 20 24;
+    -fx-background-radius: 12, 11;
+    -fx-background-insets: 0, 1;
+}
+
+.report-banner.ok { -fx-background-color: #b9e0c4, #ecf7ef; }
+.report-banner.warning { -fx-background-color: #f3c99a, #fff7ed; }
+.report-banner.error { -fx-background-color: -bp-danger-border, -bp-danger-soft; }
+
+.report-banner .banner-title {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+}
+
+.report-banner .banner-text { -fx-font-size: 15px; }
+
+.report-banner.ok .label { -fx-text-fill: #14532d; }
+.report-banner.warning .label { -fx-text-fill: #7c2d12; }
+.report-banner.error .label { -fx-text-fill: -bp-danger; }
+
+.report-banner .banner-icon { -fx-stroke-width: 2.2; }
+.report-banner.ok .banner-icon { -fx-stroke: #15803d; }
+.report-banner.warning .banner-icon { -fx-stroke: #b45309; }
+.report-banner.error .banner-icon { -fx-stroke: -bp-danger; }
+
+.stat-value.warning { -fx-text-fill: #b45309; }
+.stat-value.ok { -fx-text-fill: #15803d; }
+
+/* ---------- E1: start ---------- */
+
+.start-title {
+    -fx-font-family: "Inter";
+    -fx-font-weight: bold;
+    -fx-font-size: 36px;
+}
+
+.start-subtitle { -fx-font-size: 16px; }
+
+.start-card {
+    -fx-background-color: -bp-border, -bp-surface;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 12, 10;
+    -fx-padding: 32;
+    -fx-cursor: hand;
+}
+
+.start-card:hover { -fx-background-color: -bp-accent, -bp-surface; }
+.start-card.load:hover { -fx-background-color: #b45309, -bp-surface; }
+.start-card:disabled { -fx-opacity: 0.6; }
+
+.start-icon {
+    -fx-background-color: #e8eefc;
+    -fx-background-radius: 12;
+}
+
+.start-card.load .start-icon { -fx-background-color: #fdf0e3; }
+.start-icon-load { -fx-stroke: #b45309; -fx-stroke-width: 2; }
+
+.start-card-title {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 22px;
+}
+
+.start-card-text { -fx-font-size: 15px; }
+
+.start-card-action {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 15px;
+    -fx-text-fill: -bp-accent;
+}
+
+.start-card.load .start-card-action { -fx-text-fill: #b45309; }
+
+/* ---------- E9: wczytany plan ---------- */
+
+.resume-state {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 14px;
+    -fx-text-fill: -bp-muted;
+}
+
+.resume-state.available { -fx-text-fill: #15803d; }
+.resume-state.missing { -fx-text-fill: #b42318; }
+.resume-state.empty { -fx-text-fill: #b54708; }
+
+/* Podgląd w skali 100% w oknie pełnego podglądu. */
+.zoomed-image,
+.zoomed-image > .viewport {
+    -fx-background-color: #e9ecf0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Przełącznik języka w pasku górnym: mniejsza wersja przycisków segmentowych */
+.language-segment {
+    -fx-font-family: "Inter Medium";
+    -fx-font-size: 12px;
+    -fx-text-fill: -bp-muted;
+    -fx-background-color: -bp-control-border, -bp-surface;
+    -fx-background-insets: 0, 1 1 1 1;
+    -fx-padding: 0 8 0 8;
+    -fx-min-height: 26px;
+    -fx-pref-height: 26px;
+    -fx-cursor: hand;
+}
+
+.language-segment.first {
+    -fx-background-radius: 6 0 0 6, 5 0 0 5;
+}
+
+.language-segment.last {
+    -fx-background-insets: 0, 1 1 1 0;
+    -fx-background-radius: 0 6 6 0, 0 6 6 0;
+}
+
+.language-segment:selected {
+    -fx-text-fill: white;
+    -fx-background-color: -bp-control-border, -bp-accent;
+}
+
+/* Błąd pod polem formularza, np. brak dostępu do ścieżki sieciowej */
+.field-error {
+    -fx-text-fill: -bp-danger;
+    -fx-font-weight: 600;
+}

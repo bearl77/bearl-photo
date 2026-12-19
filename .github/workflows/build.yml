@@ -1,0 +1,69 @@
+# Testy i paczki tar.gz dla Ubuntu i macOS przy każdym pushu na main i w pull requestach.
+# Tag v* (np. v0.1.0) dodatkowo tworzy wydanie w zakładce Releases z paczkami jako załącznikami.
+name: Budowanie
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Paczka ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu x64
+            os: ubuntu-24.04
+            script: packaging/build-ubuntu.sh
+          - name: macOS Apple Silicon
+            os: macos-15
+            script: packaging/build-mac.sh
+          - name: macOS Intel
+            os: macos-15-intel
+            script: packaging/build-mac.sh
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Testy i paczka
+        run: ${{ matrix.script }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paczka-${{ matrix.os }}
+          path: target/dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Wydanie
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Utwórz wydanie z paczkami
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*.tar.gz
+          --repo "$GITHUB_REPOSITORY"
+          --title "Bearl Photo $GITHUB_REF_NAME"
+          --generate-notes
